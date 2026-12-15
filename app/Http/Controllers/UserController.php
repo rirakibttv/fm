@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -32,6 +33,10 @@ class UserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validatedData($request);
+        unset($data['profile_photo']);
+        if ($request->hasFile('profile_photo')) {
+            $data['profile_photo_path'] = $request->file('profile_photo')->store('user-profiles', 'public');
+        }
         $roleIds = $data['role_ids'] ?? [];
         unset($data['role_ids']);
         $user = User::query()->create($data);
@@ -50,6 +55,14 @@ class UserController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         $data = $this->validatedData($request, $user);
+        unset($data['profile_photo']);
+        if ($request->hasFile('profile_photo')) {
+            if ($user->profile_photo_path) {
+                Storage::disk('public')->delete($user->profile_photo_path);
+            }
+
+            $data['profile_photo_path'] = $request->file('profile_photo')->store('user-profiles', 'public');
+        }
         $roleIds = $data['role_ids'] ?? [];
         unset($data['role_ids']);
 
@@ -87,6 +100,9 @@ class UserController extends Controller
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user?->id)],
             'password' => [$isCreating ? 'required' : 'nullable', 'string', 'min:10', 'confirmed'],
             'is_active' => ['required', 'boolean'],
+            'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'facebook_url' => ['nullable', 'url:http,https', 'max:2048'],
+            'whatsapp_url' => ['nullable', 'url:http,https', 'max:2048'],
             'role_ids' => ['nullable', 'array'],
             'role_ids.*' => ['integer', Rule::exists('roles', 'id')],
         ]);

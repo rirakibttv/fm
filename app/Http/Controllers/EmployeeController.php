@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Models\EmployeeDepartment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class EmployeeController extends Controller
@@ -36,7 +37,7 @@ class EmployeeController extends Controller
     public function create(): View
     {
         return view('employees.form', [
-            'employee' => new Employee(),
+            'employee' => new Employee,
             'departments' => EmployeeDepartment::where('is_active', true)->orderBy('name')->get(),
         ]);
     }
@@ -60,12 +61,14 @@ class EmployeeController extends Controller
 
     public function show(Employee $employee): View
     {
+        $employee->load('department');
+
         return view('employees.show', compact('employee'));
     }
 
     public function update(Request $request, Employee $employee): RedirectResponse
     {
-        $employee->update($this->validatedData($request));
+        $employee->update($this->validatedData($request, $employee));
 
         return redirect()->route('employees.index')->with('success', 'Employee updated successfully.');
     }
@@ -75,7 +78,7 @@ class EmployeeController extends Controller
         return view('employees.balance', compact('employee'));
     }
 
-    private function validatedData(Request $request): array
+    private function validatedData(Request $request, ?Employee $employee = null): array
     {
         $data = $request->validate([
             'department_id' => ['nullable', 'integer', 'exists:employee_departments,id'],
@@ -87,8 +90,20 @@ class EmployeeController extends Controller
             'mobile_number' => ['nullable', 'string', 'max:30'],
             'alternate_mobile' => ['nullable', 'string', 'max:30'],
             'opening_balance' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
+            'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'facebook_url' => ['nullable', 'url:http,https', 'max:2048'],
+            'whatsapp_url' => ['nullable', 'url:http,https', 'max:2048'],
             'is_active' => ['required', 'boolean'],
         ]);
+
+        unset($data['profile_photo']);
+        if ($request->hasFile('profile_photo')) {
+            if ($employee?->profile_photo_path) {
+                Storage::disk('public')->delete($employee->profile_photo_path);
+            }
+
+            $data['profile_photo_path'] = $request->file('profile_photo')->store('employee-profiles', 'public');
+        }
 
         $data['salary'] = $data['salary'] ?? 0;
         $data['opening_balance'] = $data['opening_balance'] ?? 0;

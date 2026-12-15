@@ -39,6 +39,10 @@ if [[ -z "${COMPOSER_BIN}" || -z "${PHP_BIN}" ]]; then
 fi
 
 "${COMPOSER_BIN}" install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+"${PHP_BIN}" artisan migrate --force
+if [[ ! -e public/storage ]]; then
+    "${PHP_BIN}" artisan storage:link
+fi
 "${PHP_BIN}" artisan optimize:clear
 "${PHP_BIN}" artisan config:cache
 "${PHP_BIN}" artisan route:cache

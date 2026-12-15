@@ -20,6 +20,9 @@ class Employee extends Model
         'mobile_number',
         'alternate_mobile',
         'opening_balance',
+        'profile_photo_path',
+        'facebook_url',
+        'whatsapp_url',
         'is_active',
     ];
 

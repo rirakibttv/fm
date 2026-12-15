@@ -12,7 +12,7 @@
     <section class="card">
         <p class="eyebrow">Human resources</p><h1 class="title">{{ $employee->exists ? 'Update Employee' : 'Add Employee' }}</h1><p class="intro">Save employee details, job information, salary, and contact numbers.</p>
         @if ($errors->any())<div class="errors"><strong>Please correct the fields below.</strong><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
-        <form method="post" action="{{ $employee->exists ? route('employees.update', $employee) : route('employees.store') }}">
+        <form method="post" enctype="multipart/form-data" action="{{ $employee->exists ? route('employees.update', $employee) : route('employees.store') }}">
             @csrf @if ($employee->exists) @method('PUT') @endif
             <div class="fields">
                 <div class="field"><label for="employee-code">Employee code</label><input id="employee-code" value="{{ $employee->code ?: 'Assigned after saving' }}" readonly><small>Generated automatically, for example Em1-1.</small></div>
@@ -24,6 +24,9 @@
                 <div class="field full"><label for="address">Address</label><textarea id="address" name="address">{{ old('address', $employee->address) }}</textarea></div>
                 <div class="field"><label for="mobile_number">Mobile</label><input id="mobile_number" name="mobile_number" type="tel" inputmode="tel" value="{{ old('mobile_number', $employee->mobile_number) }}"></div>
                 <div class="field"><label for="alternate_mobile">Mobile-2</label><input id="alternate_mobile" name="alternate_mobile" type="tel" inputmode="tel" value="{{ old('alternate_mobile', $employee->alternate_mobile) }}"></div>
+                <div class="field"><label for="profile_photo">Profile photo</label><input id="profile_photo" name="profile_photo" type="file" accept="image/jpeg,image/png,image/webp">@if ($employee->profile_photo_path)<small>Current photo: <a href="{{ asset('storage/'.$employee->profile_photo_path) }}" target="_blank" rel="noopener">View</a></small>@endif @error('profile_photo')<small class="field-error">{{ $message }}</small>@enderror</div>
+                <div class="field"><label for="facebook_url">Facebook profile link</label><input id="facebook_url" name="facebook_url" type="url" value="{{ old('facebook_url', $employee->facebook_url) }}" placeholder="https://facebook.com/..."></div>
+                <div class="field"><label for="whatsapp_url">WhatsApp link</label><input id="whatsapp_url" name="whatsapp_url" type="url" value="{{ old('whatsapp_url', $employee->whatsapp_url) }}" placeholder="https://wa.me/8801...">@error('whatsapp_url')<small class="field-error">{{ $message }}</small>@enderror</div>
                 <div class="field"><label for="opening_balance">Opening balance (৳)</label><input id="opening_balance" name="opening_balance" type="number" min="0" step="0.01" value="{{ old('opening_balance', $employee->opening_balance ?? '0.00') }}"></div>
                 <div class="field"><input type="hidden" name="is_active" value="0"><label class="check"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $employee->exists ? $employee->is_active : true))> Active employee</label></div>
             </div>

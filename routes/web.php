@@ -20,6 +20,7 @@ Route::view('/our-story', 'site.home')->name('site.about');
 Route::view('/rice', 'site.home')->name('site.rice');
 Route::view('/quality', 'site.home')->name('site.quality');
 Route::view('/contact', 'site.home')->name('site.contact');
+Route::get('/employees/{employee}', [EmployeeController::class, 'show'])->whereNumber('employee')->name('employees.show');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -94,7 +95,6 @@ Route::middleware('auth')->group(function (): void {
 
     Route::middleware('permission:employees.view')->group(function (): void {
         Route::get('/employees', [EmployeeController::class, 'index'])->name('employees.index');
-        Route::get('/employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
         Route::get('/employees/{employee}/balance', [EmployeeController::class, 'balance'])->name('employees.balance');
     });
     Route::middleware('permission:employees.manage')->group(function (): void {
