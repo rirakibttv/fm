@@ -59,8 +59,7 @@ class FirstAdminController extends Controller
         ]);
 
         $user = DB::transaction(function () use ($data): User {
-            $permissions = collect(self::DEFAULT_PERMISSIONS)->map(fn (string $name, string $slug): Permission =>
-                Permission::query()->firstOrCreate(['slug' => $slug], ['name' => $name])
+            $permissions = collect(self::DEFAULT_PERMISSIONS)->map(fn (string $name, string $slug): Permission => Permission::query()->firstOrCreate(['slug' => $slug], ['name' => $name])
             );
             $adminRole = Role::query()->firstOrCreate(
                 ['slug' => 'admin'],
