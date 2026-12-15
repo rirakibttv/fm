@@ -19,7 +19,24 @@
     }
 @endphp
 <main class="page">
-    <header class="topbar"><a class="company-logo-link" href="{{ route('home') }}" aria-label="{{ $siteSettings->site_name ?: 'F.M Auto Rice Mill' }} home">@if ($siteSettings->logo_path)<img class="company-logo" src="{{ asset('storage/'.$siteSettings->logo_path) }}" alt="{{ $siteSettings->site_name }} logo">@else<div class="company-logo placeholder" aria-hidden="true">{{ mb_substr($siteSettings->site_name ?: 'F', 0, 1) }}</div>@endif</a><div class="company-copy"><a class="brand" href="{{ route('home') }}">{{ $siteSettings->site_name ?: 'F.M Auto Rice Mill' }}</a>@if ($siteSettings->slogan)<div class="company-slogan">{{ $siteSettings->slogan }}</div>@endif@if ($siteSettings->address)<div class="company-address">{{ $siteSettings->address }}</div>@endif</div></header>
+    <header class="topbar">
+        <a class="company-logo-link" href="{{ route('home') }}" aria-label="{{ $siteSettings->site_name ?: 'F.M Auto Rice Mill' }} home">
+            @if ($siteSettings->logo_path)
+                <img class="company-logo" src="{{ asset('storage/'.$siteSettings->logo_path) }}" alt="{{ $siteSettings->site_name }} logo">
+            @else
+                <div class="company-logo placeholder" aria-hidden="true">{{ mb_substr($siteSettings->site_name ?: 'F', 0, 1) }}</div>
+            @endif
+        </a>
+        <div class="company-copy">
+            <a class="brand" href="{{ route('home') }}">{{ $siteSettings->site_name ?: 'F.M Auto Rice Mill' }}</a>
+            @if ($siteSettings->slogan)
+                <div class="company-slogan">{{ $siteSettings->slogan }}</div>
+            @endif
+            @if ($siteSettings->address)
+                <div class="company-address">{{ $siteSettings->address }}</div>
+            @endif
+        </div>
+    </header>
     <section class="card">
         <div class="profile">
             @if ($employee->profile_photo_path)
@@ -38,12 +55,23 @@
             <div class="detail"><div class="label">Alternate mobile</div><div class="value">{{ $employee->alternate_mobile ?: '—' }}</div></div>
         </div>
         <div class="links">
-            @if ($employee->facebook_url)<a href="{{ $employee->facebook_url }}" target="_blank" rel="noopener noreferrer">Facebook profile</a>@endif
-            @if ($employee->whatsapp_url)<a href="{{ $employee->whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>@elseif ($whatsappNumber !== '')<a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>@endif
+            @if ($employee->facebook_url)
+                <a href="{{ $employee->facebook_url }}" target="_blank" rel="noopener noreferrer">Facebook profile</a>
+            @endif
+            @if ($employee->whatsapp_url)
+                <a href="{{ $employee->whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            @elseif ($whatsappNumber !== '')
+                <a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            @endif
         </div>
         <div class="qr"><img src="{{ $qrCodeUrl }}" alt="QR code for {{ $employee->name }} public profile"><div><h2>Scan to view this profile</h2><p>This public profile does not show salary or balance details.</p><a href="{{ $qrCodeUrl }}" target="_blank" rel="noopener noreferrer">Open QR image</a> <button type="button" onclick="window.print()">Print profile / QR</button></div></div>
     </section>
-    <footer class="footer">{{ $siteSettings->site_name ?: 'F.M Auto Rice Mill' }}@if ($siteSettings->address) · {{ $siteSettings->address }}@endif</footer>
+    <footer class="footer">
+        {{ $siteSettings->site_name ?: 'F.M Auto Rice Mill' }}
+        @if ($siteSettings->address)
+            · {{ $siteSettings->address }}
+        @endif
+    </footer>
 </main>
 </body>
 </html>
