@@ -1,0 +1,35 @@
+name: Deploy to cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: fmautoricemill-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy production site
+    runs-on: ubuntu-latest
+    if: vars.CPANEL_AUTO_DEPLOY == 'enabled'
+    steps:
+      - name: Prepare restricted SSH connection
+        env:
+          DEPLOY_KEY: ${{ secrets.CPANEL_DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/fm_deploy"
+          chmod 600 "$HOME/.ssh/fm_deploy"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+      - name: Run cPanel deployment
+        env:
+          DEPLOY_HOST: premium907.web-hosting.com
+          DEPLOY_USER: amigo
+        run: >-
+          ssh -i "$HOME/.ssh/fm_deploy" -o BatchMode=yes -o IdentitiesOnly=yes
+          -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" deploy

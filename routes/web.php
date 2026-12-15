@@ -15,6 +15,8 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::view('/', 'site.home')->name('home');
+
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:6,1')->name('login.store');
@@ -24,7 +26,7 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
-    Route::get('/', fn () => view('welcome'))->middleware('permission:dashboard.view')->name('dashboard');
+    Route::view('/dashboard', 'welcome')->middleware('permission:dashboard.view')->name('dashboard');
 
     Route::middleware('permission:transactions.view')->group(function (): void {
         Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
