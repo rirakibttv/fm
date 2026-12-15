@@ -40,7 +40,11 @@
         </div>
         <div class="side-group">
             <button class="side-parent" type="button" aria-expanded="false"><span class="side-icon">♙</span>User<span class="side-chevron">›</span></button>
-            <div class="side-children"><a href="#" data-task="Role">Role</a><a href="#" data-task="Permission">Permission</a></div>
+            <div class="side-children">
+                @if (auth()->user()->hasPermissionTo('users.view'))<a href="{{ route('users.index') }}">Users</a>@endif
+                @if (auth()->user()->hasPermissionTo('roles.view'))<a href="{{ route('roles.index') }}">Role</a>@endif
+                @if (auth()->user()->hasPermissionTo('permissions.view'))<a href="{{ route('permissions.index') }}">Permission</a>@endif
+            </div>
         </div>
     </nav>
     <div class="side-clock"><div class="clock-time" id="clock">--:--</div><div class="clock-date" id="clock-date">Loading date…</div><div class="clock-caption">Local time · Bangladesh</div></div>
@@ -50,10 +54,10 @@
     <header class="topbar">
         <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open menu">☰</button>
         <nav class="nav" aria-label="Main navigation"><a href="#dashboard">Dashboard</a><a href="#daily-entry">Transactions</a></nav>
-        <div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧</button><div class="sector">Business unit <b>Rice Mill</b></div><div class="user" aria-label="Administrator">AD</div></div>
+        <div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧</button><div class="sector">Business unit <b>Rice Mill</b></div><span>{{ auth()->user()->name }}</span><form method="post" action="{{ route('logout') }}">@csrf<button class="icon-btn" type="submit" aria-label="Sign out">↪</button></form></div>
     </header>
     <main id="dashboard">
-        <section class="page-head"><div><p class="eyebrow">Operations overview</p><h1>Good morning, Admin</h1><p>Your rice mill at a glance. Choose a task to get started.</p></div><div class="date-chip"><span>Today</span><b id="today-label">—</b></div></section>
+        <section class="page-head"><div><p class="eyebrow">Operations overview</p><h1>Welcome, {{ auth()->user()->name }}</h1><p>Your rice mill at a glance. Choose a task to get started.</p></div><div class="date-chip"><span>Today</span><b id="today-label">—</b></div></section>
         <section class="dashboard" aria-label="ERP dashboard">
             <div class="column">
                 <section class="panel daily-panel" id="daily-entry"><div class="panel-head"><h2>Daily Entry</h2><span class="hint">TRANSACTIONS</span></div>
