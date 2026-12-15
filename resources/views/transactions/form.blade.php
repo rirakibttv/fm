@@ -10,7 +10,7 @@
 </head>
 <body class="{{ request()->boolean('embed') ? 'embedded' : '' }}">
 <main class="shell">
-    <header class="topbar"><a class="back" href="{{ url('/') }}#daily-entry" aria-label="Back to dashboard">←</a><span class="brand">BINBOOK</span><span class="crumb">/ Daily Entry / <b>{{ $definition['title'] }}</b></span><span class="unit">Rice Mill ERP</span></header>
+    <header class="topbar"><a class="back" href="{{ route('dashboard.daily-entry') }}" aria-label="Back to dashboard">←</a><span class="brand">BINBOOK</span><span class="crumb">/ Daily Entry / <b>{{ $definition['title'] }}</b></span><span class="unit">Rice Mill ERP</span></header>
     <section class="heading"><div><p class="eyebrow">{{ $definition['items'] ? 'Sales & purchasing' : 'Cash & accounts' }}</p><h1>{{ $definition['title'] }} Entry</h1><p>Enter the transaction details and save them to the BINBOOK ledger.</p></div><span class="status">● Ready to enter</span></section>
     @if ($errors->any())<div class="errors"><strong>Please correct the fields below.</strong><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
     <form method="post" action="{{ route('transactions.store', ['type' => $type, 'embed' => request()->boolean('embed') ? 1 : null]) }}" id="transaction-form">

@@ -16,6 +16,10 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'site.home')->name('home');
+Route::view('/our-story', 'site.home')->name('site.about');
+Route::view('/rice', 'site.home')->name('site.rice');
+Route::view('/quality', 'site.home')->name('site.quality');
+Route::view('/contact', 'site.home')->name('site.contact');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -27,6 +31,7 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::view('/dashboard', 'welcome')->middleware('permission:dashboard.view')->name('dashboard');
+    Route::view('/dashboard/daily-entry', 'welcome')->middleware('permission:dashboard.view')->name('dashboard.daily-entry');
 
     Route::middleware('permission:transactions.view')->group(function (): void {
         Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
