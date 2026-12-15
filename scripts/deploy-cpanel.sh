@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 APP_DIR="/home/amigo/fmautoricemill.com"
 LOCK_FILE="${HOME}/.fmautoricemill-deploy.lock"
+export GIT_SSH_COMMAND="ssh -i ${HOME}/.ssh/fm_autorice_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes"
 
 exec 9>"${LOCK_FILE}"
 flock -n 9 || exit 0
