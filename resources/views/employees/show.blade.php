@@ -11,6 +11,12 @@
 @php
     $profileUrl = route('employees.show', $employee);
     $qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data='.urlencode($profileUrl);
+    $whatsappNumber = preg_replace('/\D+/', '', (string) $employee->mobile_number);
+    if ($whatsappNumber !== '' && str_starts_with($whatsappNumber, '0')) {
+        $whatsappNumber = '880'.substr($whatsappNumber, 1);
+    } elseif ($whatsappNumber !== '' && ! str_starts_with($whatsappNumber, '880')) {
+        $whatsappNumber = '880'.$whatsappNumber;
+    }
 @endphp
 <main class="page">
     <header class="topbar"><a class="brand" href="{{ route('home') }}">F.M AUTO RICE MILL · THREE MANGO BRAND</a></header>
@@ -33,7 +39,7 @@
         </div>
         <div class="links">
             @if ($employee->facebook_url)<a href="{{ $employee->facebook_url }}" target="_blank" rel="noopener noreferrer">Facebook profile</a>@endif
-            @if ($employee->whatsapp_url)<a href="{{ $employee->whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>@elseif ($employee->mobile_number)<a href="https://wa.me/{{ preg_replace('/\D+/', '', $employee->mobile_number) }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>@endif
+            @if ($employee->whatsapp_url)<a href="{{ $employee->whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>@elseif ($whatsappNumber !== '')<a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>@endif
         </div>
         <div class="qr"><img src="{{ $qrCodeUrl }}" alt="QR code for {{ $employee->name }} public profile"><div><h2>Scan to view this profile</h2><p>This public profile does not show salary or balance details.</p><a href="{{ $qrCodeUrl }}" target="_blank" rel="noopener noreferrer">Open QR image</a> <button type="button" onclick="window.print()">Print profile / QR</button></div></div>
     </section>
