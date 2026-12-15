@@ -38,6 +38,7 @@ class FirstAdminController extends Controller
         'drivers.manage' => 'Manage drivers',
         'transactions.view' => 'View transactions',
         'transactions.manage' => 'Manage transactions',
+        'settings.manage' => 'Manage site settings',
     ];
 
     public function create(): View

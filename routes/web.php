@@ -11,6 +11,7 @@ use App\Http\Controllers\GeneralInformationController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SiteSettingsController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,13 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::view('/dashboard', 'welcome')->middleware('permission:dashboard.view')->name('dashboard');
     Route::view('/dashboard/daily-entry', 'welcome')->middleware('permission:dashboard.view')->name('dashboard.daily-entry');
+
+    Route::middleware('permission:settings.manage')->group(function (): void {
+        Route::get('/settings/site', [SiteSettingsController::class, 'editSite'])->name('site-settings.edit');
+        Route::put('/settings/site', [SiteSettingsController::class, 'updateSite'])->name('site-settings.update');
+        Route::get('/settings/social-media', [SiteSettingsController::class, 'editSocial'])->name('social-media-settings.edit');
+        Route::put('/settings/social-media', [SiteSettingsController::class, 'updateSocial'])->name('social-media-settings.update');
+    });
 
     Route::middleware('permission:transactions.view')->group(function (): void {
         Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');

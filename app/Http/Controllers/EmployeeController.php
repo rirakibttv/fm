@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use App\Models\EmployeeDepartment;
+use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -62,8 +63,13 @@ class EmployeeController extends Controller
     public function show(Employee $employee): View
     {
         $employee->load('department');
+        $siteSettings = SiteSetting::query()->find(1) ?? new SiteSetting([
+            'site_name' => 'F.M Auto Rice Mill',
+            'slogan' => 'Three Mango Brand',
+            'address' => 'Rajshahi, Bangladesh',
+        ]);
 
-        return view('employees.show', compact('employee'));
+        return view('employees.show', compact('employee', 'siteSettings'));
     }
 
     public function update(Request $request, Employee $employee): RedirectResponse

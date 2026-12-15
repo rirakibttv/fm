@@ -37,7 +37,7 @@
         <div class="side-divider"></div>
         <div class="side-group">
             <button class="side-parent" type="button" aria-expanded="false"><span class="side-icon">⚙</span>Settings<span class="side-chevron">›</span></button>
-            <div class="side-children"><button class="side-task" type="button" data-task="Godwon">Godwon</button></div>
+            <div class="side-children"><button class="side-task" type="button" data-task="Godwon">Godwon</button>@if (auth()->user()->hasPermissionTo('settings.manage'))<a href="{{ route('site-settings.edit') }}">Site Settings</a><a href="{{ route('social-media-settings.edit') }}">Social Media</a>@endif</div>
         </div>
         <div class="side-group">
             <button class="side-parent" type="button" aria-expanded="false"><span class="side-icon">♙</span>User<span class="side-chevron">›</span></button>
