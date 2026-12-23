@@ -72,9 +72,9 @@
 <div class="sidebar-scrim" id="sidebar-scrim"></div>
 <div class="shell">
     <header class="topbar">
+        <a class="top-brand" href="{{ route('dashboard') }}">FM ERP</a>
         <a class="top-site" href="{{ route('home') }}" target="_blank" rel="noopener">◎ Visit Site</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">‹</button>
-        <a class="top-brand" href="{{ route('dashboard') }}">FM ERP</a>
         <div class="top-actions">
             <div class="top-search">
                 <input id="menu-search" type="search" placeholder="⌕  Search" aria-label="Search menu" autocomplete="off">
