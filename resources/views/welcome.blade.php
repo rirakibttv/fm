@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101c18">
-    <title>{{ config('app.name', 'BINBOOK') }} · Rice Mill ERP</title>
+    <title>{{ config('app.name', 'FM ERP') }} · Rice Mill ERP</title>
     <style>
         :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#f4f4ef;background:#101714;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#a5b0a9;--line:#ffffff16;--panel:#17211d;--green:#a4ce86;--lime:#d5ea8b;--blue:#79b5eb;--red:#f08479;--purple:#c8a4e9;--teal:#81d5c5}
         *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#293d302e,transparent 36%),radial-gradient(ellipse at 92% 18%,#435b3e22,transparent 29%),#101714;color:#f4f4ef}.shell{max-width:1540px;margin:auto;padding:0 34px 34px}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:30px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.16em;font-size:14px}.brand-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#d6ed9d,#76a866);display:grid;place-items:center;color:#142017;font-size:17px;box-shadow:0 4px 16px #a7d57425}.nav{display:flex;align-items:center;gap:7px}.nav a{color:#b8c1bb;text-decoration:none;font-size:13px;padding:9px 12px;border-radius:8px}.nav a:first-child,.nav a:hover{color:#f5f7f1;background:#ffffff0c}.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.icon-btn,.sector{height:37px;border:1px solid var(--line);background:#ffffff08;color:#e9eee9;border-radius:9px;padding:0 12px}.icon-btn{width:38px;font-size:16px}.sector{font-size:12px;color:#c2cbc5}.sector b{color:var(--lime);font-weight:650;margin-left:7px}.user{width:34px;height:34px;border-radius:50%;background:#31453a;color:#d8e5d8;display:grid;place-items:center;font-size:12px;font-weight:700;border:1px solid #ffffff20}.page-head{padding:31px 0 23px;display:flex;align-items:flex-end;justify-content:space-between}.eyebrow{font-size:11px;letter-spacing:.15em;color:var(--green);text-transform:uppercase;font-weight:700;margin:0 0 8px}.page-head h1{font-size:29px;letter-spacing:-.04em;margin:0;font-weight:650}.page-head p{margin:8px 0 0;color:var(--muted);font-size:13px}.date-chip{border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:#d9e0da;font-size:12px;background:#ffffff06}.date-chip span{color:var(--muted);margin-right:6px}.dashboard{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(500px,1.5fr);gap:16px;align-items:stretch}.column{display:flex;flex-direction:column;gap:16px;min-width:0}.panel{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#1a2520f0,#151d19f2);padding:17px;box-shadow:0 10px 30px #00000012}.panel-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}.panel-head h2{margin:0;font-size:13px;font-weight:650;letter-spacing:.015em}.panel-head .hint{font-size:10px;color:#849189}.section-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#87958c;font-weight:700;margin:19px 0 9px}.section-label:first-child{margin-top:0}.quick-list{display:grid;gap:7px}.quick-link{height:42px;border:1px solid #ffffff12;background:#ffffff07;border-radius:9px;display:flex;align-items:center;gap:10px;padding:0 11px;color:#e8ede8;text-decoration:none;font-size:12px;font-weight:550;transition:.15s}.quick-link:hover{background:#ffffff11;transform:translateY(-1px)}.quick-link .mini{height:25px;width:25px;border-radius:7px;background:#a4ce8617;color:var(--green);display:grid;place-items:center;font-size:12px}.clock-box{margin-top:auto;padding:24px 5px 8px}.clock-time{font-size:43px;letter-spacing:-.06em;font-weight:650;color:#f4f6f0;line-height:1}.clock-date{margin-top:9px;color:var(--muted);font-size:13px}.clock-caption{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7e8b82;margin-top:17px}.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{min-height:51px;border:1px solid #ffffff17;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-decoration:none;color:#f5f7f3;background:#ffffff08;font-size:13px;font-weight:600;transition:transform .15s,filter .15s,background .15s}.action:hover{transform:translateY(-2px);filter:brightness(1.12);background:#ffffff13}.action .ico{font-size:16px;width:24px;text-align:center}.action.blue .ico{color:var(--blue)}.action.red .ico{color:var(--red)}.action.green .ico{color:var(--green)}.action.purple .ico{color:var(--purple)}.action.teal .ico{color:var(--teal)}.action.orange .ico{color:#f1b96d}.daily-panel .panel-head{margin-bottom:17px}.daily-groups{display:grid;gap:13px}.group{border-top:1px solid var(--line);padding-top:13px}.group:first-child{border-top:0;padding-top:0}.group-title{font-size:10px;color:#86948a;letter-spacing:.11em;text-transform:uppercase;margin:0 0 9px}.footnote{display:flex;align-items:center;justify-content:space-between;color:#718078;font-size:10px;padding:18px 3px 0}.status{display:inline-flex;align-items:center;gap:7px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#8bd28d;box-shadow:0 0 10px #8bd28d80}
@@ -39,7 +39,7 @@
 </head>
 <body>
 <aside class="sidebar" id="sidebar" aria-label="Main menu">
-    <a class="side-brand" href="{{ route('dashboard') }}"><span class="brand-mark">⌁</span><span>BINBOOK ERP</span></a>
+    <a class="side-brand" href="{{ route('dashboard') }}"><span class="brand-mark">⌁</span><span>FM ERP</span></a>
     <nav class="side-nav">
         <a class="active" href="{{ route('dashboard') }}"><span class="side-icon">⌂</span>Dashboard</a>
         <div class="side-divider"></div><div class="side-caption">Information</div>
@@ -73,7 +73,7 @@
     <header class="topbar">
         <a class="top-site" href="{{ route('home') }}" target="_blank" rel="noopener">◎ Visit Site</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">‹</button>
-        <a class="top-brand" href="{{ route('dashboard') }}">BINBOOK</a>
+        <a class="top-brand" href="{{ route('dashboard') }}">FM ERP</a>
         <div class="top-actions">
             <div class="top-search">
                 <input id="menu-search" type="search" placeholder="⌕  Search" aria-label="Search menu" autocomplete="off">
@@ -103,7 +103,7 @@
                 </section>
             </div>
         </section>
-        <footer class="footnote"><span class="status">All systems ready</span><span>BINBOOK · Rice Mill ERP</span></footer>
+        <footer class="footnote"><span class="status">All systems ready</span><span>FM ERP · Rice Mill ERP</span></footer>
     </main>
 </div>
 <div class="sale-overlay" id="sale-overlay" aria-hidden="true">
@@ -113,7 +113,7 @@
     </section>
 </div>
 <section class="module-frame-shell" id="module-frame-shell" aria-label="ERP module" aria-hidden="true">
-    <header class="module-frame-toolbar"><span>BINBOOK ERP</span><span>/</span><strong id="module-frame-title">Module</strong><button class="module-frame-close" id="close-module-frame" type="button" aria-label="Return to dashboard">×</button></header>
+    <header class="module-frame-toolbar"><span>FM ERP</span><span>/</span><strong id="module-frame-title">Module</strong><button class="module-frame-close" id="close-module-frame" type="button" aria-label="Return to dashboard">×</button></header>
     <iframe class="module-frame" id="module-frame" name="module-content" title="ERP module content"></iframe>
 </section>
 <script>
