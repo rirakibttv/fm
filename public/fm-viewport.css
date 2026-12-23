@@ -9,7 +9,11 @@
     }
 }
 
-@media screen and (min-width: 1200px) and (max-width: 1600px) {
+@media screen and (min-width: 1360px) and (max-width: 1760px) {
+    .wrap {
+        width: min(1333px, calc(100% - 48px));
+    }
+
     .sidebar {
         max-height: 100dvh;
         overflow-y: auto;
