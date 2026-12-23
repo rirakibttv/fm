@@ -35,6 +35,11 @@
         .sidebar-scrim.open{top:64px}
         @media(max-width:1120px){.sidebar{width:220px}.shell{margin-left:220px}.shell.sidebar-collapsed{margin-left:0}.module-frame-shell,.sale-overlay{left:220px}}
         @media(max-width:700px){.shell>.topbar{height:59px;padding:0 10px;gap:8px}.shell{margin:59px 0 0;padding:0 16px 22px}.sidebar{top:59px;width:260px}.top-brand{font-size:23px}.top-site{font-size:11px}.top-search input{width:95px}.top-actions{gap:5px}.module-frame-shell,.sale-overlay{top:59px;left:0}.sidebar-scrim.open{top:59px}}
+        .shell>.topbar{padding:0 22px 0 0;gap:0}
+        .top-brand{width:236px;flex:0 0 236px;padding-left:16px;height:100%}
+        .top-site{margin-left:16px}.menu-toggle{margin-left:12px}
+        @media(max-width:1120px){.top-brand{width:220px;flex-basis:220px}}
+        @media(max-width:700px){.shell>.topbar{padding:0 10px;gap:8px}.top-brand{width:auto;flex:0 0 auto;padding-left:0}.top-site,.menu-toggle{margin-left:0}}
     </style>
 <link rel="stylesheet" href="{{ asset('fm-viewport.css') }}">
 </head>
