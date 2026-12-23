@@ -36,6 +36,7 @@
         @media(max-width:1120px){.sidebar{width:220px}.shell{margin-left:220px}.shell.sidebar-collapsed{margin-left:0}.module-frame-shell,.sale-overlay{left:220px}}
         @media(max-width:700px){.shell>.topbar{height:59px;padding:0 10px;gap:8px}.shell{margin:59px 0 0;padding:0 16px 22px}.sidebar{top:59px;width:260px}.top-brand{font-size:23px}.top-site{font-size:11px}.top-search input{width:95px}.top-actions{gap:5px}.module-frame-shell,.sale-overlay{top:59px;left:0}.sidebar-scrim.open{top:59px}}
     </style>
+<link rel="stylesheet" href="{{ asset('fm-viewport.css') }}">
 </head>
 <body>
 <aside class="sidebar" id="sidebar" aria-label="Main menu">

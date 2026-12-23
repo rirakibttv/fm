@@ -7,6 +7,7 @@
         @media(max-width:900px){.page{padding:0 12px 20px}.heading{align-items:flex-start;gap:8px;flex-direction:column}.filterbar{align-items:flex-start;flex-direction:column}.filterbar form{width:100%}.bottom{align-items:flex-start;flex-direction:column}.bottom-left,.bottom-right{flex-wrap:wrap;width:100%}}
         @media print{body{background:#fff;color:#111}.topbar,.toolbar,.heading,.filterbar,.bottom,.pagination,.note,.flash,.row-actions{display:none!important}.page{max-width:none;padding:0}.table-wrap{max-height:none;overflow:visible;border:0}table{min-width:0;font-size:9px}thead{position:static;background:#eee}th,td{color:#111;border:1px solid #bbb;padding:5px;max-width:none;white-space:normal}.print-only{display:block;margin:0 0 10px;font-size:16px}.status{display:none}}
     </style>
+<link rel="stylesheet" href="{{ asset('fm-viewport.css') }}">
 </head>
 <body>
 <main class="page">

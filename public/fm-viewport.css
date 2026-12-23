@@ -1,0 +1,40 @@
+@media screen {
+    img, svg, video {
+        max-width: 100%;
+    }
+
+    .table-wrap, .table-container, .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media screen and (min-width: 1200px) and (max-width: 1600px) {
+    .sidebar {
+        max-height: 100dvh;
+        overflow-y: auto;
+    }
+
+    .shell, .page, .form-card {
+        min-width: 0;
+    }
+}
+
+@media screen and (min-width: 1000px) and (max-height: 1000px) {
+    .hero, .hero-grid {
+        min-height: clamp(450px, 60vh, 570px);
+    }
+
+    .hero-art {
+        min-height: clamp(350px, 46vh, 440px);
+    }
+
+    .hero-art svg {
+        max-height: 48vh;
+    }
+
+    .section {
+        padding-top: clamp(65px, 10vh, 100px);
+        padding-bottom: clamp(65px, 10vh, 100px);
+    }
+}

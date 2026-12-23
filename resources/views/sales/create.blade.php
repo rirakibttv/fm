@@ -13,6 +13,7 @@
         @media(max-width:720px){.shell{padding:0 14px 22px}.crumb,.divider{display:none}.heading{align-items:flex-start;gap:10px;flex-direction:column}.form-layout{grid-template-columns:1fr}.sidecol{display:grid;grid-template-columns:1fr 1fr}.sidecol .save-card{grid-column:1/-1}.fields{grid-template-columns:repeat(6,minmax(0,1fr))}.field,.field.span2,.field.span4,.field.span5,.field.span6,.field.span7,.field.span8{grid-column:span 3}.field.full{grid-column:1/-1}.product-entry{grid-template-columns:repeat(2,minmax(0,1fr))}.product-entry .add-cell{grid-column:2;grid-row:auto}}
         @media(max-width:470px){.unit{display:none}.sidecol{grid-template-columns:1fr}.sidecol .save-card{grid-column:auto}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.field,.field.span2,.field.span4,.field.span5,.field.span6,.field.span7,.field.span8{grid-column:1/-1}.product-entry{grid-template-columns:1fr 1fr}.heading h1{font-size:23px}}
     </style>
+<link rel="stylesheet" href="{{ asset('fm-viewport.css') }}">
 </head>
 <body>
 <div class="shell">

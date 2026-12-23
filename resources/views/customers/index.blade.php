@@ -11,6 +11,7 @@
         .heading-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.heading-buttons{display:flex;gap:7px}.head-btn{height:35px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff1c;border-radius:8px;background:#ffffff08;color:#e7eee7;text-decoration:none;font:550 11px "Segoe UI","Nirmala UI",Arial,sans-serif;cursor:pointer}.head-btn.add{background:#a4ce86;color:#172219;border-color:#a4ce86;font-weight:700}.head-btn:disabled{opacity:.4;cursor:not-allowed}
         @media(max-width:700px){.heading-actions{width:100%;align-items:flex-start}.heading-buttons{flex-wrap:wrap}}
     </style>
+<link rel="stylesheet" href="{{ asset('fm-viewport.css') }}">
 </head>
 <body>
 <main class="page">
