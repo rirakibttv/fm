@@ -17,6 +17,24 @@
         .shell>.topbar{position:sticky;top:0;z-index:45;background:#101714}.module-frame-shell{display:none;position:fixed;inset:68px 0 0 248px;z-index:40;background:#101714;border-left:1px solid #ffffff18}.module-frame-shell.open{display:block}.module-frame-toolbar{height:42px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #ffffff18;background:#141d19;color:#aebbb1;font-size:11px}.module-frame-toolbar strong{color:#edf2ee;font-weight:600}.module-frame-close{margin-left:auto;width:30px;height:30px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff08;color:#edf2ee;font-size:19px;cursor:pointer}.module-frame-close:hover{background:#f0847920;color:#ffb2a9}.module-frame{display:block;width:100%;height:calc(100% - 42px);border:0;background:#101714}
         @media(max-width:1120px){.shell{margin-left:220px;padding-left:22px;padding-right:22px}.sidebar{width:220px}.sale-overlay{left:220px}.module-frame-shell{left:220px}}
         @media(max-width:700px){.shell{margin-left:0;padding:0 16px 22px}.sidebar{width:260px;max-width:85vw;transform:translateX(-100%);transition:transform .2s ease}.sidebar.open{transform:translateX(0);z-index:55}.sidebar-scrim.open{display:block;position:fixed;inset:0;z-index:25;background:#05070c9e}.mobile-menu{display:block}.topbar{height:59px;gap:12px}.sale-overlay{inset:59px 0 0;padding:10px}.sale-dialog{height:calc(100vh - 79px);border-radius:12px}.module-frame-shell{inset:59px 0 0}.module-frame-toolbar{height:40px}.module-frame{height:calc(100% - 40px)}.nav{display:none}.sector{display:none}.page-head{padding:24px 0 19px;align-items:flex-start;gap:13px;flex-direction:column}.page-head h1{font-size:25px}.dashboard{grid-template-columns:1fr}.clock-box{padding:21px 5px}.clock-time{font-size:38px}.panel{padding:15px}.footnote{gap:9px;align-items:flex-start;flex-direction:column}}
+        .shell>.topbar{position:fixed;top:0;left:0;right:0;height:64px;padding:0 22px;z-index:45;background:#272663;border-bottom:1px solid #ffffff20;gap:16px}
+        .sidebar{top:64px;z-index:30;width:236px;padding:10px 6px 14px;background:#0c1030}
+        .side-brand{display:none}.shell{margin:64px 0 0 236px;padding:0 24px 28px}
+        .top-site,.menu-toggle,.top-brand{color:#f5f4ff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+        .top-site{font-size:12px;font-weight:650;white-space:nowrap}.menu-toggle{border:0;background:transparent;font-size:25px;cursor:pointer;padding:4px 7px}
+        .top-brand{font:italic 700 29px Georgia,serif;letter-spacing:-.06em;white-space:nowrap}
+        .top-actions{margin-left:auto;gap:10px}.top-search{position:relative}.top-search input{width:190px;height:37px;border:1px solid #ffffff30;background:#ffffff0b;color:white;border-radius:9px;padding:0 10px;font:12px 'Segoe UI',Arial,sans-serif}
+        .top-search input::placeholder{color:#b9b9da}.search-results{position:absolute;right:0;top:42px;min-width:220px;background:#20204d;border:1px solid #ffffff25;border-radius:9px;overflow:hidden;box-shadow:0 8px 24px #0005}
+        .search-results a{display:block;padding:10px 12px;color:white;text-decoration:none;font-size:12px}.search-results a:hover{background:#ffffff15}
+        .top-user{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#101321;color:white;font-size:12px;font-weight:700}
+        .side-nav a,.side-parent{min-height:42px}.side-nav{gap:3px}.sidebar.collapsed{display:none}.shell.sidebar-collapsed{margin-left:0}
+        .side-nav>.side-group,.side-nav>a{border-bottom:1px solid #ffffff13}
+        .side-nav>.side-group{padding-bottom:3px}.side-nav>a.active{border-bottom-color:transparent}
+        .side-nav .side-icon{font-size:17px}.side-caption{padding-top:10px}
+        .module-frame-shell{inset:64px 0 0 236px}.module-frame-shell.sidebar-collapsed{left:0}.sale-overlay{inset:64px 0 0 236px}
+        .sidebar-scrim.open{top:64px}
+        @media(max-width:1120px){.sidebar{width:220px}.shell{margin-left:220px}.shell.sidebar-collapsed{margin-left:0}.module-frame-shell,.sale-overlay{left:220px}}
+        @media(max-width:700px){.shell>.topbar{height:59px;padding:0 10px;gap:8px}.shell{margin:59px 0 0;padding:0 16px 22px}.sidebar{top:59px;width:260px}.top-brand{font-size:23px}.top-site{font-size:11px}.top-search input{width:95px}.top-actions{gap:5px}.module-frame-shell,.sale-overlay{top:59px;left:0}.sidebar-scrim.open{top:59px}}
     </style>
 </head>
 <body>
@@ -53,9 +71,17 @@
 <div class="sidebar-scrim" id="sidebar-scrim"></div>
 <div class="shell">
     <header class="topbar">
-        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open menu">☰</button>
-        <nav class="nav" aria-label="Main navigation"><a href="{{ route('dashboard') }}">Dashboard</a><a href="{{ route('dashboard.daily-entry') }}">Transactions</a></nav>
-        <div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧</button><div class="sector">Business unit <b>Rice Mill</b></div><span>{{ auth()->user()->name }}</span><form method="post" action="{{ route('logout') }}">@csrf<button class="icon-btn" type="submit" aria-label="Sign out">↪</button></form></div>
+        <a class="top-site" href="{{ route('home') }}" target="_blank" rel="noopener">◎ Visit Site</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">‹</button>
+        <a class="top-brand" href="{{ route('dashboard') }}">BINBOOK</a>
+        <div class="top-actions">
+            <div class="top-search">
+                <input id="menu-search" type="search" placeholder="⌕  Search" aria-label="Search menu" autocomplete="off">
+                <div class="search-results" id="search-results" hidden></div>
+            </div>
+            <span class="top-user" title="{{ auth()->user()->name }}">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
+            <form method="post" action="{{ route('logout') }}">@csrf<button class="icon-btn" type="submit" aria-label="Sign out">↪</button></form>
+        </div>
     </header>
     <main id="dashboard">
         <section class="page-head"><div><p class="eyebrow">Operations overview</p><h1>Welcome, {{ auth()->user()->name }}</h1><p>Your rice mill at a glance. Choose a task to get started.</p></div><div class="date-chip"><span>Today</span><b id="today-label">—</b></div></section>
@@ -98,7 +124,35 @@
     document.querySelectorAll('.side-parent').forEach(button=>button.addEventListener('click',()=>{const group=button.closest('.side-group');const expanded=group.classList.toggle('expanded');button.setAttribute('aria-expanded',String(expanded))}));
     const sidebar=document.getElementById('sidebar');const sidebarScrim=document.getElementById('sidebar-scrim');
     function toggleSidebar(open){sidebar.classList.toggle('open',open);sidebarScrim.classList.toggle('open',open);document.body.classList.toggle('overlay-open',open)}
-    document.getElementById('mobile-menu').addEventListener('click',()=>toggleSidebar(!sidebar.classList.contains('open')));sidebarScrim.addEventListener('click',()=>toggleSidebar(false));
+    const menuToggle=document.getElementById('menu-toggle');
+    const shell=document.querySelector('.shell');
+    menuToggle.addEventListener('click',()=>{
+        if(window.matchMedia('(max-width:700px)').matches){toggleSidebar(!sidebar.classList.contains('open'));return}
+        const collapsed=sidebar.classList.toggle('collapsed');
+        shell.classList.toggle('sidebar-collapsed',collapsed);
+        document.getElementById('module-frame-shell').classList.toggle('sidebar-collapsed',collapsed);
+        document.getElementById('sale-overlay').style.left=collapsed?'0':'';
+        menuToggle.textContent=collapsed?'›':'‹';
+        menuToggle.setAttribute('aria-expanded',String(!collapsed));
+    });
+    sidebarScrim.addEventListener('click',()=>toggleSidebar(false));
+    const menuSearch=document.getElementById('menu-search');
+    const searchResults=document.getElementById('search-results');
+    menuSearch.addEventListener('input',()=>{
+        const query=menuSearch.value.trim().toLowerCase();
+        searchResults.replaceChildren();
+        if(!query){searchResults.hidden=true;return}
+        document.querySelectorAll('.side-nav a[href]').forEach(link=>{
+            if(!link.textContent.toLowerCase().includes(query))return;
+            const result=document.createElement('a');
+            result.href=link.href;
+            result.textContent=link.textContent.trim();
+            searchResults.append(result);
+        });
+        searchResults.hidden=!searchResults.childElementCount;
+    });
+    document.addEventListener('click',event=>{if(!event.target.closest('.top-search'))searchResults.hidden=true});
+    searchResults.addEventListener('click',()=>{searchResults.hidden=true;menuSearch.value=''});
     document.querySelector('.side-nav a.active').addEventListener('click',()=>toggleSidebar(false));
     const saleOverlay=document.getElementById('sale-overlay');const saleFrame=document.getElementById('sale-frame');
     const moduleShell=document.getElementById('module-frame-shell');const moduleFrame=document.getElementById('module-frame');const moduleTitle=document.getElementById('module-frame-title');
